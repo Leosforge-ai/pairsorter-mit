@@ -1,0 +1,60 @@
+# Local hooks for PairSorter (Expo/React Native):
+# eslint + jest are the app's existing `npm run lint` / `npm test` gates; gitleaks and
+# markdown MDX-compat catch two documentation/secret incident classes. The MDX-compat
+# hook keeps sync'd Markdown compatible with the docs portal's MDX parser.
+# firebase/functions/** is intentionally out of scope here (own lint/test surface;
+# avoid racing the app's Node toolchain against the Functions one).
+# Install: npx pre-commit install (or: pip install pre-commit && pre-commit install)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: '^firebase/functions/'
+      - id: end-of-file-fixer
+        exclude: '^firebase/functions/'
+      - id: check-yaml
+      - id: check-added-large-files
+        # This source snapshot ships no ONNX model binary. Keep the default
+        # limit; a large party-provided local model is not committed here.
+        exclude: '^firebase/functions/models/'
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint (root)
+        language: system
+        entry: npx eslint .
+        pass_filenames: false
+        types_or: [javascript, jsx]
+        exclude: '^firebase/functions/'
+        stages: [pre-commit]
+
+      - id: jest
+        name: jest (quick)
+        language: system
+        entry: npm test -- --bail
+        pass_filenames: false
+        types_or: [javascript, jsx]
+        exclude: '^firebase/functions/'
+        stages: [pre-commit]
+
+      - id: mdx-compat
+        name: MDX-compat markdown check
+        language: system
+        entry: python3 scripts/check-mdx-compat.py
+        types: [markdown]
+        stages: [pre-commit]
+
+      - id: gitleaks
+        name: gitleaks (staged diff)
+        entry: |
+          bash -c 'if command -v gitleaks >/dev/null 2>&1; then
+            git diff --cached | gitleaks detect --pipe --redact
+          else
+            git diff --cached | docker run --rm -i zricethezav/gitleaks:latest detect --pipe --redact
+          fi'
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit, pre-push]

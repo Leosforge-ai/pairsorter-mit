@@ -1,0 +1,33 @@
+# Expo & React Native
+node_modules/
+.expo/
+dist/
+/android/
+/ios/
+npm-debug.*
+*.jks
+*.keystore
+*.aab
+*.apk
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Environment Variables (CRITICAL: Never commit this)
+.env
+.env.local
+.env.*.local
+
+# AI Assistant Artifacts (From your screenshot)
+.agents/
+.claude/
+.continue/
+.windsurf/
+skills/
+skills-lock.json
+
+# OS Files
+.DS_Store
+Thumbs.db

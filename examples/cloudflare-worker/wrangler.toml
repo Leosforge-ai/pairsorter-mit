@@ -1,0 +1,3 @@
+name = "pairsorter-recognition"
+main = "index.js"
+compatibility_date = "2026-12-03"

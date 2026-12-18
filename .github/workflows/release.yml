@@ -1,0 +1,47 @@
+name: Build signed mobile release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build profile
+        type: choice
+        required: true
+        options:
+          - android-apk
+          - android-play
+          - ios-testflight
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build signed artifact
+        env:
+          PROFILE: ${{ inputs.target }}
+          EXPO_NO_DOTENV: '1'
+        run: |
+          case "$PROFILE" in
+            android-apk|android-play) platform=android ;;
+            ios-testflight) platform=ios ;;
+            *) exit 2 ;;
+          esac
+          eas build --platform "$platform" --profile "$PROFILE" --non-interactive --wait

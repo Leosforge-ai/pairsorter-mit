@@ -1,0 +1,14 @@
+plugins {
+    id 'com.android.library'
+    id 'expo-module-gradle-plugin'
+}
+
+android {
+    namespace 'com.leosforge.pairsorter.localmatching'
+    defaultConfig {
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    sourceSets.main.java.srcDir 'src/public/java'
+}
