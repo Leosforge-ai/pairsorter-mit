@@ -44,5 +44,4 @@ Point the app at a test HTTPS endpoint that implements the
 5. Remove the saved configuration and confirm the app offers setup again.
 
 Provider errors appear separately from an empty detection result. Check the
-selected model, API access, billing and quota if a live request fails. The
-[historical Firebase notes](BACKEND.md) apply to the legacy Functions service.
+selected model, API access, billing and quota if a live request fails.

@@ -8,7 +8,6 @@ on the device.
 - [Install a release build](docs/INSTALL.md)
 - [Run PairSorter locally on Android](docs/LOCAL_DEVELOPMENT.md)
 - [Read the December 2026 vision benchmarks](docs/VISION_BENCHMARKS.md)
-- [Read the legacy Firebase backend notes](docs/BACKEND.md)
 - [Review public source and Google Play release preparation](docs/PUBLIC_RELEASE.md)
 
 ## Recognition setup
@@ -83,9 +82,6 @@ From the repository root:
 
 ```bash
 npm ci
-npm ci --prefix firebase/functions
 npm run lint
 npm test -- --runInBand
-npm --prefix firebase/functions run lint
-npm --prefix firebase/functions test
 ```

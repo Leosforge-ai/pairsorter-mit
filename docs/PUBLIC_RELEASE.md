@@ -1,9 +1,8 @@
 # Building and releasing PairSorter
 
 This repository is a clean MIT source snapshot of PairSorter. It contains the
-application source, the recognition client, the legacy Firebase function
-source, documentation, and the interface assets required to build the app. It
-does not contain private operation notes, personal photos, recorded provider
+application source, recognition client, documentation, and interface assets
+required to build the app. It does not contain private operation notes, personal photos, recorded provider
 responses, signing material, or third-party model weights.
 
 ## What is not in this snapshot
@@ -12,11 +11,6 @@ These items are part of the internal development workflow but are withheld
 here because their provenance or redistribution terms are unresolved, or
 because they contain private data:
 
-- Third-party ResNet-18 embedding weights (`firebase/functions/models/`).
-  The server-side embedding-pairing code is present but disabled by default
-  (`EMBEDDING_PAIRING_ENABLED` in `firebase/functions/aiConfig.js`). To use it,
-  supply a model with terms you have verified and place it at the path the code
-  expects.
 - Recorded provider responses and sock-photo crop fixtures that were used for
   offline benchmark replay.
 - The optional owner-local on-device matching implementation and its weights.
@@ -36,14 +30,6 @@ builds.
 npm ci
 npm run lint
 npm test -- --runInBand
-```
-
-The Firebase Functions tree carries its own lint and test surface:
-
-```bash
-npm ci --prefix firebase/functions
-npm --prefix firebase/functions run lint
-npm --prefix firebase/functions test
 ```
 
 ## Android build and validation

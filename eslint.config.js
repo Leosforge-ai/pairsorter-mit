@@ -5,7 +5,7 @@ const globals = require('globals');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'firebase/functions/**'],
+    ignores: ['dist/*'],
   },
   {
     files: ['**/__tests__/**/*.js', '**/*.test.js'],
