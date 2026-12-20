@@ -37,8 +37,8 @@ npm test -- --runInBand
 Google Play requires new phone apps and updates to target API 36. Expo SDK 54
 targets Android 16, API 36. The app sets a minimum of Android 10, API 29, in
 `app.config.js`, so the generated manifest reports `minSdkVersion` 29.
-PairSorter uses `com.leosforge.pairsorter`, version name `1.0.0`, and version
-code `2`. Choose a version code greater than every uploaded build before
+PairSorter uses `com.leosforge.pairsorter`, version name `1.0.1`, and version
+code `3`. Choose a version code greater than every uploaded build before
 publishing. An existing installation signed with another key requires an
 appropriate update signing strategy.
 

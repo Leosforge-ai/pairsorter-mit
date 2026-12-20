@@ -2,7 +2,7 @@
   "expo": {
     "name": "PairSorter",
     "slug": "PairSorter",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -26,7 +26,7 @@
     ],
     "android": {
       "package": "com.leosforge.pairsorter",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
